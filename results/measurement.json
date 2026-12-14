@@ -1,0 +1,69 @@
+{
+  "valid": true,
+  "invalidReasons": [],
+  "tokenizer": "o200k_base via js-tiktoken (approximation; not the Claude tokenizer)",
+  "generatedAt": "2026-12-14T14:48:05.595Z",
+  "classic": {
+    "definitionTokens": 2797,
+    "callTokens": 448,
+    "resultTokens": 5128,
+    "cumulativeInputTokens": 22974,
+    "upstreamToolCalls": 24,
+    "modelTurnsMin": 4,
+    "modelTurnsSequential": 25,
+    "answerMatchesExpected": true,
+    "finalStateMatchesExpected": true
+  },
+  "codeMode": {
+    "definitionTokens": 239,
+    "callTokens": 229,
+    "resultTokens": 1697,
+    "cumulativeInputTokens": 4394,
+    "upstreamToolCalls": 24,
+    "modelTurnsMin": 3,
+    "modelTurnsSequential": 3,
+    "answerMatchesExpected": true,
+    "finalStateMatchesExpected": true
+  },
+  "scaling": [
+    {
+      "tools": 17,
+      "classicDefinitionTokens": 2797,
+      "codeModeDefinitionTokens": 239
+    },
+    {
+      "tools": 50,
+      "classicDefinitionTokens": 6641,
+      "codeModeDefinitionTokens": 239
+    },
+    {
+      "tools": 100,
+      "classicDefinitionTokens": 12465,
+      "codeModeDefinitionTokens": 239
+    },
+    {
+      "tools": 200,
+      "classicDefinitionTokens": 24116,
+      "codeModeDefinitionTokens": 239
+    }
+  ],
+  "headline": {
+    "definitionTokens": {
+      "classic": 2797,
+      "codeMode": 239
+    },
+    "modelTurns": {
+      "classicMin": 4,
+      "classicSequential": 25,
+      "codeMode": 3
+    }
+  },
+  "assumptions": [
+    "Token counts use the o200k_base tokenizer from js-tiktoken. This is an approximation, not the Claude tokenizer, so absolute numbers differ from what a vendor reports; ratios and trends are the claim.",
+    "Both methods are scripted baselines, not a model. Classic: one list call, then 13 lookups in parallel, then 10 changes in parallel, then the answer. Code Mode: one search call, one execute call, then the answer. A real model may take more or fewer steps.",
+    "Definition tokens are the raw JSON of the tools/list array. Clients may render definitions differently, and some defer them (for example Claude Code's tool search), which lowers the classic cost in practice.",
+    "Cumulative input tokens add up the whole context at each model turn, using the batched (fewest-turns) schedule, which is the most favorable schedule for classic. Prompt caching is not modeled, and the system prompt is excluded from both methods.",
+    "Tool results are counted as the text content a server returns. Structured content, which duplicates it, is not counted.",
+    "Same task, same seed data and a fresh demo server for every run. Both methods must give the same answer and leave the same final state, or the comparison is marked INVALID."
+  ]
+}

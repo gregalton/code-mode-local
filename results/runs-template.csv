@@ -1,0 +1,10 @@
+mode,run,client,client_version,model_turns,tool_calls,answer_correct,wall_seconds,input_tokens,cache_creation_tokens,cache_read_tokens,output_tokens,cost_usd,source,notes
+classic,1,claude-code,,,,,,,,,,,,
+classic,2,claude-code,,,,,,,,,,,,
+classic,3,claude-code,,,,,,,,,,,,
+classic-deferred,1,claude-code,,,,,,,,,,,,
+classic-deferred,2,claude-code,,,,,,,,,,,,
+classic-deferred,3,claude-code,,,,,,,,,,,,
+codemode,1,claude-code,,,,,,,,,,,,
+codemode,2,claude-code,,,,,,,,,,,,
+codemode,3,claude-code,,,,,,,,,,,,

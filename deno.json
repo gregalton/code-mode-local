@@ -1,0 +1,29 @@
+{
+  "tasks": {
+    "test": "deno test --allow-read --allow-write --allow-run=deno --allow-net=127.0.0.1 --allow-env tests/",
+    "check": "deno check src/*.ts src/demo_server/*.ts tests/*.ts scripts/*.ts",
+    "lint": "deno lint",
+    "demo-server": "deno run --no-prompt --allow-env --allow-read src/demo_server/main.ts",
+    "harness": "deno run --no-prompt --allow-env --allow-read --allow-run=deno src/main.ts",
+    "measure": "deno run --no-prompt --allow-env --allow-read --allow-write=results --allow-run=deno src/measure.ts",
+    "claude-configs": "deno run --allow-read --allow-write=results scripts/make-claude-configs.ts",
+    "observed": "deno run --allow-read --allow-write=results scripts/runs-to-observed.ts",
+    "summarize": "deno run --allow-read scripts/summarize-runs.ts"
+  },
+  "imports": {
+    "@std/assert": "jsr:@std/assert@^1.0.0",
+    "@modelcontextprotocol/sdk/": "npm:/@modelcontextprotocol/sdk@1.32.2/",
+    "js-tiktoken/lite": "npm:js-tiktoken@1.0.21/lite",
+    "js-tiktoken/ranks/o200k_base": "npm:js-tiktoken@1.0.21/ranks/o200k_base"
+  },
+  "lint": {
+    "rules": {
+      "exclude": [
+        "no-explicit-any"
+      ]
+    }
+  },
+  "fmt": {
+    "lineWidth": 110
+  }
+}

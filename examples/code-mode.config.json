@@ -1,0 +1,10 @@
+{
+  "upstreams": [
+    {
+      "name": "workspace",
+      "command": "deno",
+      "args": ["run", "--no-prompt", "--allow-env", "--allow-read", "${CONFIG_DIR}/../src/demo_server/main.ts"]
+    }
+  ],
+  "limits": { "timeoutMs": 10000 }
+}

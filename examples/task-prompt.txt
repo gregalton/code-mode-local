@@ -1,0 +1,1 @@
+Find every note tagged urgent that has at least one open high-priority task. Pin each of those notes and add the tag review to it. Return the list sorted by note id, each item as id, title and openHighTasks (the number of open high-priority tasks).
